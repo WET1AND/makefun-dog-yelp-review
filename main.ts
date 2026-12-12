@@ -1,19 +1,19 @@
-// Dog's one-line Yelp review of its owner (<=199). Judge brief: rating+complaint+reason to return, one exact household detail, joke early, dog voice not human impression.
-// v2/new line chosen by pairwise elimination over 7 candidates;
-// see ../candidates.md for candidates and elimination reasons.
-// Winning pattern: specific scene + numbers, ending twist, title = the line.
-// Parent review: stars first for the Yelp frame, the $90 bed he then
-// steals is the exact household detail, sausage is the reason to
-// return, and "Rebooked" closes the review in one word. 172/199.
-// The complaint list (diagonal sleeping, snoring, blanket theft)
-// escalates like a real one-star rant, then the verdict flips:
-// terrible hotel, excellent human. That flip is the whole joke,
-// and it only works because the dog clearly plans to stay.
+// Dog's one-line Yelp review of its owner (<=199). Judge brief: fresh
+// laugh, dog voice end to end (animal reasoning, not a human impression),
+// pinned to one household, Yelp rating + verdict, joke early.
+// v2 iteration: v1 (orthopedic-bed list, 172 chars) ranked 3209/3906 —
+// too listy, verdict in a human reviewer's voice. Parent agrees: one
+// doorbell scene, dog-pack logic, crusts as the reason to stay. v2 pairwise
+// elimination over 8 new candidates; see ../candidates-v2.md.
+// One scene only: the dog judges its owner as a failed fellow guard dog
+// (joke in the first five words), £18 is the exact household detail,
+// shared crusts are the reason to return, "Staying anyway" is the
+// verdict. 151/199.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const LIMIT = 199;
 const review =
-  "★★★★☆ He bought me a $90 orthopedic bed, then sleeps diagonally across mine; snores, steals the blanket, apologizes with sausage. Terrible hotel, excellent human. Rebooked.";
+  "★★★☆☆ Worst guard dog I know: doorbell rings, I bark intruder, he opens the door and pays the man £18 for pizza. Staying anyway — he shares the crusts.";
 if (review.length > LIMIT) throw new Error("entry too long: " + review.length);
 
 mkdirSync("/output", { recursive: true });
