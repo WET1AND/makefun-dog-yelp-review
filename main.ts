@@ -5,6 +5,10 @@
 // Parent review: stars first for the Yelp frame, the $90 bed he then
 // steals is the exact household detail, sausage is the reason to
 // return, and "Rebooked" closes the review in one word. 172/199.
+// The complaint list (diagonal sleeping, snoring, blanket theft)
+// escalates like a real one-star rant, then the verdict flips:
+// terrible hotel, excellent human. That flip is the whole joke,
+// and it only works because the dog clearly plans to stay.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const LIMIT = 199;
